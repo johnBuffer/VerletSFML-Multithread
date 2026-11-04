@@ -26,6 +26,7 @@ add_executable(${PROJECT_NAME} ${SOURCES})
 target_include_directories(${PROJECT_NAME} PRIVATE "src" "engine")
 target_link_libraries(${PROJECT_NAME} PRIVATE SFML::Graphics)
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
+target_compile_options(${PROJECT_NAME} PRIVATE -O3)
 
 # Copy res dir to the binary directory
 add_custom_command(

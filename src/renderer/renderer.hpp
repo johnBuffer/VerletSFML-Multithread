@@ -9,8 +9,12 @@ struct Renderer
     PhysicSolver& solver;
 
     sf::VertexArray world_va;
+    sf::VertexArray border_va;
+    sf::VertexArray glow_va;
     sf::VertexArray objects_va;
+    sf::VertexArray shockwave_va;
     sf::Texture     object_texture;
+    sf::Texture     glow_texture;
 
     tp::ThreadPool& thread_pool;
 
@@ -21,7 +25,11 @@ struct Renderer
 
     void initializeWorldVA();
 
+    void initializeGlowTexture();
+
     void updateParticlesVA();
+
+    void renderShockwaves(RenderContext& context);
 
     void renderHUD(RenderContext& context);
 };

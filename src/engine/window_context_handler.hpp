@@ -66,6 +66,13 @@ public:
     {
         m_window.display();
     }
+
+    bool saveScreenshot(std::string const& filename) const
+    {
+        sf::Texture tex{m_window.getSize()};
+        tex.update(m_window);
+        return tex.copyToImage().saveToFile(filename);
+    }
     
 private:
     sf::RenderWindow& m_window;

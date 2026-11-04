@@ -1,16 +1,38 @@
 #pragma once
+#include <SFML/Graphics/Color.hpp>
 #include "collision_grid.hpp"
 #include "engine/common/utils.hpp"
 #include "engine/common/math.hpp"
 
 
+enum class ParticleRole : uint8_t
+{
+    FreeFluid    = 0,
+    TopText      = 1,
+    BottomText   = 2,
+    PlayButton   = 3,
+    PlayTriangle = 4,
+    StarIcon     = 5,
+    HeartIcon    = 6,
+    Firework     = 7
+};
+
+
 struct PhysicObject
 {
     // Verlet
-    Vec2f position      = {0.0f, 0.0f};
-    Vec2f last_position = {0.0f, 0.0f};
-    int32_t grid_cell_idx = 0;
-    sf::Color color;
+    Vec2f        position      = {0.0f, 0.0f};
+    Vec2f        last_position = {0.0f, 0.0f};
+    Vec2f        home_position = {0.0f, 0.0f};
+    int32_t      grid_cell_idx = 0;
+    sf::Color    color         = sf::Color::White;
+    sf::Color    base_color    = sf::Color::White;
+    ParticleRole role          = ParticleRole::FreeFluid;
+    bool         is_border     = false;
+    bool         has_home      = false;
+    float        glow          = 0.25f;
+    float        phase_offset  = 0.0f;
+    float        timer         = 0.0f;
 
     PhysicObject() = default;
 
@@ -18,6 +40,7 @@ struct PhysicObject
     PhysicObject(Vec2f position_)
         : position(position_)
         , last_position(position_)
+        , home_position(position_)
     {}
 
     void setPosition(Vec2f const pos)
